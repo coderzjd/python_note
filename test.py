@@ -1,14 +1,6 @@
-arr = [1,2,3]
-for item in arr :
-    print(item)
-    
-for item in range(10) : 
-    print(item)
-    
-print('====================')
-num = 0
-while num < 10 :
-    num+=1    
-    if num == 3: continue
-    if num > 5: break
-    print(num)
+# 组合参数
+# 参数定义的顺序必须是：必选参数、默认参数、可变参数、命名关键字参数和关键字参数
+def foo(a, b, c=0, *args, **kw):
+    print('a =', a, 'b =', b, 'c =', c, 'args =', args, 'kw =', kw)
+foo(1,2,3,4,5,age=18)
+
