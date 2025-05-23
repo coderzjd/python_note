@@ -1,5 +1,5 @@
-# 使用键-值（key-value）存储，类似js中的object
-# 需要牢记的第一条就是dict的key必须是不可变对象。
+# 使用键-值（key-value）存储，类似js中的map
+# 需要牢记的第一条就是dict的key必须是不可变对象
 m1 = {
     "zhangsan": 18,
     'wangwu': 15,
