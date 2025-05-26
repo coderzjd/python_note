@@ -1,21 +1,10 @@
-import threading
-    
-# 创建全局ThreadLocal对象:
-local_school = threading.local()
+import base64
+print(base64.b64encode(b'binary\x00string'))
+print(base64.b64decode(b'YmluYXJ5AHN0cmluZw=='))
 
-def process_student():
-    # 获取当前线程关联的student:
-    std = local_school.student
-    print('Hello, %s (in %s)' % (std, threading.current_thread().name))
+# 由于标准的Base64编码后可能出现字符+和/，在URL中就不能直接作为参数，
+# 所以又有一种"url safe"的base64编码，其实就是把字符+和/分别变成-和_：
 
-def process_thread(name):
-    # 绑定ThreadLocal的student:
-    local_school.student = name
-    process_student()
-
-t1 = threading.Thread(target= process_thread, args=('Alice',), name='Thread-A')
-t2 = threading.Thread(target= process_thread, args=('Bob',), name='Thread-B')
-t1.start()
-t2.start()
-t1.join()
-t2.join()
+print(base64.b64encode(b'i\xb7\x1d\xfb\xef\xff'))
+print(base64.urlsafe_b64encode(b'i\xb7\x1d\xfb\xef\xff'))
+print(base64.urlsafe_b64decode('abcd--__'))
