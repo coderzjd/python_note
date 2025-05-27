@@ -29,5 +29,6 @@ k = 2+3j
 print(k)
 print(type(k))
 
-
+# 整除
+print(5//2)
 
