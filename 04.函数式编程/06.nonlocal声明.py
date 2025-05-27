@@ -18,3 +18,6 @@ def gkd():
     return bar
 g1 =gkd()
 g1()
+
+# global 作用于全局（模块级）变量。
+# nonlocal 作用于嵌套函数的外层局部变量（非全局）。
