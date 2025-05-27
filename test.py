@@ -1,23 +1,19 @@
-# 导入SQLite驱动:
-import sqlite3
-# 连接到SQLite数据库
-# 数据库文件是test.db
-# 如果文件不存在，会自动在当前目录创建:
-# conn = sqlite3.connect('test.db')
-# 创建一个Cursor:
-# cursor = conn.cursor()
-# 执行一条SQL语句，创建user表:
-# cursor.execute('create table user (id varchar(20) primary key, name varchar(20))')
-# 继续执行一条SQL语句，插入一条记录:
-# cursor.execute('insert into user (id, name) values (\'1\', \'Michael\')')
-# 通过rowcount获得插入的行数:
-# print(cursor.rowcount)
-# 提交事务:
-# conn.commit()
-# 获取数据
-# cursor.execute('select * from user where id=?', ('1',))
-# print(cursor.fetchall())
-# 关闭Cursor:
-# cursor.close()
-# 关闭Connection:
-# conn.close()
+# app.py
+from aiohttp import web
+
+async def index(request):
+    text = "<h1>Index Page</h1>"
+    return web.Response(text=text, content_type="text/html")
+
+async def hello(request):
+    name = request.match_info.get("name", "World")
+    text = f"<h1>Hello, {name}</h1>"
+    return web.Response(text=text, content_type="text/html")
+
+app = web.Application()
+
+# 添加路由:
+app.add_routes([web.get("/", index), web.get("/{name}", hello)])
+
+if __name__ == "__main__":
+    web.run_app(app)
